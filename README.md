@@ -1,89 +1,138 @@
-Evangadi Forum — Frontend
+# Evangadi Forum — Backend
 
-A full-stack question-and-answer platform where users can create accounts, ask questions, explore discussions, and share answers.
+A RESTful backend API for the Evangadi Forum application. It provides user authentication, question management, and answer management using Node.js, Express.js, and MySQL.
 
-This repository contains the frontend application built with React. It communicates with a separate Node.js and Express.js backend.
+## Overview
 
-🚀 Features
+The Evangadi Forum backend powers the forum application by handling API requests, managing user accounts, protecting routes, and interacting with a MySQL database.
 
-- User registration and login.
-- User authentication using JWT.
-- Browse available questions.
-- Ask new questions.
-- View individual question details.
-- Submit answers to questions.
-- Navigate between application pages.
+## Features
 
-🛠️ Technologies
+- User registration and login
+- Password hashing with bcrypt
+- JWT-based authentication
+- Protected API routes
+- Create and retrieve questions
+- Retrieve individual questions
+- Post and retrieve answers
+- MySQL database integration
 
-- React
-- JavaScript
-- React Router
-- Axios
-- Tailwind CSS
-- Vite
+## Technologies
 
-📁 Project Structure
+- **Runtime:** Node.js
+- **Backend Framework:** Express.js
+- **Database:** MySQL
+- **Authentication:** JSON Web Token (JWT)
+- **Password Security:** bcrypt
+- **Database Driver:** mysql2
+- **Other Tools:** dotenv, CORS, UUID
 
-src/
-├── pages/
-│   ├── ask.jsx
-│   ├── detail.jsx
-│   ├── home.jsx
-│   ├── login.jsx
-│   ├── register.jsx
-│   ├── navbar.jsx
-│   └── layout.jsx
-├── App.jsx
-├── AppContext.jsx
-├── axiosInstance.jsx
-└── main.jsx
+## API Endpoints
 
-⚙️ Getting Started
+Base URL:
 
-Prerequisites
+```text
+http://localhost:5500/api
+```
+
+### Authentication
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/users/register` | Register a new user |
+| POST | `/users/login` | Authenticate a user |
+| GET | `/users/check` | Verify authentication |
+
+### Questions
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/questions/all-questions` | Retrieve all questions |
+| GET | `/questions/:questionid` | Retrieve a specific question |
+| POST | `/questions/ask` | Create a new question |
+
+### Answers
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/answers/:questionId` | Submit an answer |
+| GET | `/answers/get/:questionId` | Retrieve answers for a question |
+
+**Authentication:** Protected endpoints require a valid JWT access token in the request header:
+
+```text
+Authorization: Bearer YOUR_ACCESS_TOKEN
+```
+
+## Getting Started
+
+### Prerequisites
+
+Make sure you have installed:
 
 - Node.js
 - npm
-- Evangadi Forum backend running locally
+- MySQL
 
-Installation
+### 1. Clone the repository
 
-1. Clone the repository:
+```bash
+git clone https://github.com/Awel-dev/evangadi-forum-backend.git
+```
 
-git clone https://github.com/Awel-dev/Evangadi-forum-frontend.git
+### 2. Navigate to the project directory
 
-2. Navigate to the project:
+```bash
+cd evangadi-forum-backend
+```
 
-cd Evangadi-forum-frontend
+### 3. Install dependencies
 
-3. Install dependencies:
-
+```bash
 npm install
+```
 
-4. Start the development server:
+### 4. Configure environment variables
 
-npm run dev
+Create a `.env` file in the project root and configure the required values:
 
-5. Open the local URL provided by Vite in your browser.
+```env
+USER=your_mysql_username
+DATABASE=your_database_name
+PASSWORD=your_mysql_password
+JWT_SECRET=your_secret_key
+```
 
-🔗 Backend
+Make sure your MySQL database and required tables are created before starting the server.
 
-This frontend requires the backend API to be running.
+Keep your actual `.env` file private. Never commit database passwords or JWT secrets to GitHub.
 
-"View Evangadi Forum Backend" (https://github.com/Awel-dev/evangadi-forum-backend)
+### 5. Start the backend server
 
-The frontend currently connects to:
+```bash
+node app.js
+```
 
-http://localhost:5500/api
+The backend server runs on:
 
-👨‍💻 Author
+```text
+http://localhost:5500
+```
 
-Awel Suda
+## Related Repository
 
-- GitHub: "@Awel-dev" (https://github.com/Awel-dev)
+**Frontend:** [Evangadi Forum Frontend](https://github.com/Awel-dev/Evangadi-forum-frontend)
+
+## Author
+
+**Awel Suda**
+
+Electrical and Computer Engineering Student | Backend & Full-Stack Developer
+
+- GitHub: [Awel-dev](https://github.com/Awel-dev)
+- LinkedIn: [Awel Suda](https://www.linkedin.com/in/awel-suda-a6a481397/)
 - Email: awelsuda278@gmail.com
 
 ---
 
-Built to practice full-stack web development and create a platform for sharing knowledge through questions and answers.
+*Built as a full-stack web development project to practice backend engineering, REST API development, database integration, and authentication.*
